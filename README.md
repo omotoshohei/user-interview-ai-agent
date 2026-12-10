@@ -46,17 +46,25 @@ A collection of LangGraph-powered AI agents that use persona-based analysis for 
 
 Generates diverse personas and conducts simulated interviews on a given topic.
 
+After [Project Setup](#project-setup), run this command from the repository root. The script sends your topic to the OpenAI API.
+
 ```bash
-PYTHONPATH=script python script/run-user-interview.py --user-request "Your interview topic" --k 10
+PYTHONPATH=script python script/run-user-interview.py \
+  --user-request "Imagine a fictional backpack rental service in Paperkite Bay. What would student commuters want from it?" \
+  --k 3 \
+  --output-name fictional-backpack-rental
 ```
+
+For your own example, invent a product or service, an audience, and a research question. Leave out real names, interview notes, and customer details.
 
 **Options:**
 - `--user-request`: The interview topic (required)
 - `--k`: Number of personas to generate (default: 10)
 - `--lang`: Output language - `en` or `jp` (default: en)
 - `--model-name`: OpenAI model to use (default: gpt-5-mini)
+- `--output-name` sets a custom filename suffix without the `.md` extension.
 
-**Output:** `output/general-question/YYYYMMDD-<topic>.md`
+Reports go to `output/general-question/YYYYMMDD-<topic>.md` by default. The example uses `fictional-backpack-rental` in place of `<topic>`.
 
 ### SEO Search Intent Evaluation Agent
 
